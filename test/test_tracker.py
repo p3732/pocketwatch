@@ -79,6 +79,8 @@ def test_today_starts_at_midnight(tracker):
 
 @pytest.fixture
 def central_europe(monkeypatch):
+    if not hasattr(time, "tzset"):
+        pytest.skip("needs time.tzset (not on Windows)")
     # summer time from the last Sunday of March, 02:00, as a POSIX rule (needs no tzdata)
     monkeypatch.setenv("TZ", "CET-1CEST,M3.5.0,M10.5.0/3")
     time.tzset()

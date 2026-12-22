@@ -12,7 +12,8 @@ import time
 
 # the same local day on every machine
 os.environ["TZ"] = "UTC"
-time.tzset()
+if hasattr(time, "tzset"):  # not on Windows, where CI runs in UTC
+    time.tzset()
 
 SRC = pathlib.Path(__file__).resolve().parent.parent / "src"
 

@@ -35,7 +35,7 @@ def first_weekday() -> int:
         # _NL_TIME_WEEK_1STDAY, _NL_TIME_FIRST_WEEKDAY
         origin = libc.nl_langinfo(0x20066)
         first = ctypes.cast(libc.nl_langinfo(0x20068), ctypes.POINTER(ctypes.c_ubyte))[0]
-    except OSError, AttributeError, ValueError:
+    except OSError, AttributeError, TypeError, ValueError:  # no glibc
         return 0
     sunday_based = {19971130: 0, 19971201: 1}.get(origin)
     if sunday_based is None or not 1 <= first <= 7:
