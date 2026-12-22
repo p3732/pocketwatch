@@ -1,0 +1,10 @@
+/_*/
+/build*/
+!/build-aux/
+/.flatpak/
+/.flatpak-builder/
+/repo/
+__pycache__/
+*.pyc
+*~
+po/*.pot

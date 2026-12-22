@@ -1,0 +1,116 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 The Pocketwatch Contributors
+using Gtk 4.0;
+using Adw 1;
+
+template $PocketwatchTimesDialog: Adw.Dialog {
+  title: _("Times");
+  content-width: 420;
+  content-height: 560;
+
+  child: Adw.ToastOverlay toast_overlay {
+    child: Adw.NavigationView navigation_view {
+      Adw.NavigationPage {
+        title: _("Times");
+
+        child: Adw.ToolbarView {
+          [top]
+          Adw.HeaderBar {
+            [start]
+            Button {
+              icon-name: "list-add-symbolic";
+              tooltip-text: _("Add Times");
+              clicked => $on_add_clicked();
+
+              accessibility {
+                label: _("Add Times");
+              }
+            }
+          }
+
+          content: ScrolledWindow {
+            hscrollbar-policy: never;
+
+            child: Adw.ClampScrollable {
+              // natural height: status pages scroll with the view, not on their own
+              vscroll-policy: natural;
+
+              child: Viewport viewport {
+                vscroll-policy: natural;
+
+                child: Box {
+                  orientation: vertical;
+                  spacing: 24;
+                  margin-top: 12;
+                  // room for toasts below the last row
+                  margin-bottom: 72;
+                  margin-start: 12;
+                  margin-end: 12;
+
+                  ListBox {
+                    selection-mode: none;
+
+                    styles [
+                      "boxed-list",
+                    ]
+
+                    Adw.ComboRow project_row {
+                      title: _("Project");
+                      use-subtitle: true;
+                      notify::selected => $on_project_changed();
+
+                      [prefix]
+                      $PocketwatchColorDot project_dot {}
+
+                      styles [
+                        "property",
+                      ]
+                    }
+                  }
+
+                  Stack stack {
+                    vhomogeneous: false;
+
+                    StackPage {
+                      name: "list";
+                      // a group per day
+                      child: Box sections {
+                        orientation: vertical;
+                        spacing: 24;
+                      };
+                    }
+
+                    StackPage {
+                      name: "empty";
+
+                      child: Adw.StatusPage {
+                        icon-name: "pocketwatch-clock-symbolic";
+                        title: _("Nothing Tracked");
+
+                        child: Button {
+                          halign: center;
+                          label: _("_Add Times…");
+                          use-underline: true;
+                          clicked => $on_add_clicked();
+
+                          styles [
+                            "pill",
+                            "suggested-action",
+                          ]
+                        };
+
+                        styles [
+                          "compact",
+                        ]
+                      };
+                    }
+                  }
+                };
+              };
+            };
+          };
+        };
+      }
+    };
+  };
+}

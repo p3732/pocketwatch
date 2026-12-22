@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 The Pocketwatch Contributors
+using Gtk 4.0;
+using Adw 1;
+
+template $PocketwatchProjectPage: Adw.NavigationPage {
+  hidden => $on_hidden();
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: $PocketwatchProjectEditor editor {
+      changed => $on_editor_changed();
+      name-applied => $on_name_applied();
+      name-activated => $on_add();
+      remove-requested => $on_remove_requested();
+    };
+
+    [bottom]
+    Button add_button {
+      halign: center;
+      margin-top: 6;
+      margin-bottom: 24;
+      label: _("_Add");
+      use-underline: true;
+      visible: false;
+      sensitive: false;
+      clicked => $on_add();
+
+      styles [
+        "pill",
+        "suggested-action",
+      ]
+    }
+  };
+}

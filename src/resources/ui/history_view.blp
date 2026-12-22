@@ -1,0 +1,124 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 The Pocketwatch Contributors
+using Gtk 4.0;
+using Adw 1;
+
+template $PocketwatchHistoryView: Adw.Bin {
+  child: ScrolledWindow {
+    hscrollbar-policy: never;
+
+    child: Adw.ClampScrollable {
+      // natural height: status pages scroll with the view, not on their own
+      vscroll-policy: natural;
+      maximum-size: 600;
+
+      child: Viewport {
+        vscroll-policy: natural;
+
+        child: Box {
+          margin-top: 12;
+          margin-bottom: 12;
+          margin-start: 12;
+          margin-end: 12;
+          orientation: vertical;
+          spacing: 18;
+
+          Label title_label {
+            justify: center;
+            wrap: true;
+
+            styles [
+              "heading",
+            ]
+          }
+
+          Stack stack {
+            vhomogeneous: false;
+
+            StackPage {
+              name: "list";
+
+              child: ListBox project_list {
+                valign: start;
+                selection-mode: none;
+
+                styles [
+                  "boxed-list",
+                ]
+              };
+            }
+
+            StackPage {
+              name: "empty";
+              // compact while narrow
+              child: Adw.StatusPage empty_page {
+                icon-name: "pocketwatch-clock-symbolic";
+                title: _("Nothing Tracked");
+
+                child: Button {
+                  halign: center;
+                  label: _("_Add Times…");
+                  use-underline: true;
+                  action-name: "win.add-times";
+
+                  styles [
+                    "pill",
+                    "suggested-action",
+                  ]
+                };
+              };
+            }
+          }
+        };
+      };
+    };
+  };
+}
+
+// shown by the window in its header area
+CenterBox switcher {
+  margin-start: 6;
+  margin-end: 6;
+  margin-bottom: 6;
+
+  start-widget: MenuButton picker {
+    hexpand: true;
+    halign: end;
+    valign: center;
+    margin-end: 6;
+    icon-name: "view-more-horizontal-symbolic";
+    tooltip-text: _("Choose Date");
+
+    accessibility {
+      label: _("Choose Date");
+    }
+
+    popover: Popover {
+      show => $on_picker_shown();
+
+      child: Calendar calendar {
+        day-selected => $on_day_selected();
+      };
+    };
+
+    styles [
+      "flat",
+      "circular",
+    ]
+  };
+
+  center-widget: Adw.ToggleGroup toggles {
+    homogeneous: true;
+    notify::active-name => $on_toggle_changed();
+  };
+
+  end-widget: Button current_button {
+    hexpand: true;
+    halign: start;
+    valign: center;
+    margin-start: 6;
+    label: _("_Today");
+    use-underline: true;
+    clicked => $on_current_clicked();
+  };
+}

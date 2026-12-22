@@ -1,0 +1,51 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 The Pocketwatch Contributors
+using Gtk 4.0;
+
+template $PocketwatchTimerBar: Box {
+  spacing: 12;
+
+  styles [
+    "timer-bar",
+  ]
+
+  Box {
+    orientation: vertical;
+    valign: center;
+    hexpand: true;
+    spacing: 2;
+
+    Label clock_label {
+      xalign: 0;
+      label: "0:00:00";
+
+      styles [
+        "clock",
+        "numeric",
+      ]
+    }
+
+    Label status_label {
+      xalign: 0;
+      ellipsize: end;
+
+      styles [
+        "status",
+        "dimmed",
+      ]
+    }
+  }
+
+  Button start_button {
+    valign: center;
+    tooltip-text: _("Start Tracking");
+    action-name: "app.start-stop";
+
+    child: $PocketwatchStateIcon state_icon {};
+
+    styles [
+      "pill",
+      "start-button",
+    ]
+  }
+}

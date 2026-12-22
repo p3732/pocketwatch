@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 The Pocketwatch Contributors
+using Gtk 4.0;
+using Adw 1;
+
+template $PocketwatchProjectEditor: Adw.PreferencesPage {
+  Adw.PreferencesGroup {
+    Adw.EntryRow name_row {
+      title: _("_Name");
+      use-underline: true;
+      activates-default: true;
+      changed => $on_name_changed();
+      apply => $on_name_applied();
+      entry-activated => $on_name_activated();
+    }
+  }
+
+  Adw.PreferencesGroup {
+    title: _("Color");
+
+    $PocketwatchColorSelector color_selector {
+      notify::color => $on_color_changed();
+    }
+  }
+
+  Adw.PreferencesGroup remove_group {
+    visible: false;
+
+    Adw.ButtonRow {
+      title: _("_Remove Project…");
+      use-underline: true;
+      activated => $on_remove_activated();
+
+      styles [
+        "destructive-action",
+      ]
+    }
+  }
+}

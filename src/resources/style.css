@@ -1,0 +1,104 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* SPDX-FileCopyrightText: 2026 The Pocketwatch Contributors */
+
+/* loaded by Adw.Application */
+
+/* tracked rows: focus ring outside the color */
+list.boxed-list-separate > row.project-row.tracking:focus:focus-visible {
+  outline-offset: 1px;
+}
+
+.project-row .dot-icon {
+  color: white;
+}
+
+/* circular calendar arrows */
+calendar > header > button {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 9999px;
+}
+
+/* timer bar */
+.timer-bar {
+  padding: 18px 18px;
+}
+
+.timer-bar .clock {
+  font-size: 250%;
+  font-weight: 800;
+}
+
+.timer-bar .start-button {
+  min-width: 96px;
+  min-height: 56px;
+  padding: 0;
+}
+
+.timer-bar .start-button image {
+  -gtk-icon-size: 24px;
+}
+
+/* short windows: row-like sizes */
+.timer-bar.compact {
+  padding: 6px 12px;
+}
+
+.timer-bar.compact .clock {
+  font-size: 100%;
+  font-weight: bold;
+}
+
+.timer-bar.compact .status {
+  font-size: 85%;
+}
+
+.timer-bar.compact .start-button {
+  min-width: 56px;
+  min-height: 34px;
+}
+
+.timer-bar.compact .start-button image {
+  -gtk-icon-size: 16px;
+}
+
+/* color selector */
+.color-button {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: 9999px;
+}
+
+.color-button > image {
+  opacity: 0;
+  transition: opacity 150ms;
+}
+
+.color-button:checked > image {
+  opacity: 1;
+}
+
+/* buttons in a project color */
+button.project-color {
+  color: white;
+}
+
+button.project-color:hover {
+  filter: brightness(1.1);
+}
+
+button.project-color:active {
+  filter: brightness(0.9);
+}
+
+button.project-color.blue { background-color: var(--accent-blue); }
+button.project-color.teal { background-color: var(--accent-teal); }
+button.project-color.green { background-color: var(--accent-green); }
+button.project-color.yellow { background-color: var(--accent-yellow); }
+button.project-color.orange { background-color: var(--accent-orange); }
+button.project-color.red { background-color: var(--accent-red); }
+button.project-color.pink { background-color: var(--accent-pink); }
+button.project-color.purple { background-color: var(--accent-purple); }
+button.project-color.slate { background-color: var(--accent-slate); }

@@ -1,0 +1,57 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 The Pocketwatch Contributors
+using Gtk 4.0;
+using Adw 1;
+
+template $PocketwatchProjectRow: Adw.ActionRow {
+  activatable: true;
+  use-markup: false;
+  // clips the tracking color to the rounded row
+  overflow: hidden;
+
+  styles [
+    "project-row",
+  ]
+
+  [prefix]
+  Overlay {
+    valign: center;
+
+    child: $PocketwatchColorDot dot {
+      size: 32;
+    };
+
+    [overlay]
+    $PocketwatchStateIcon state_icon {
+      halign: center;
+      valign: center;
+
+      styles [
+        "dot-icon",
+      ]
+    }
+  }
+
+  [suffix]
+  Label time_label {
+    styles [
+      "numeric",
+      "dimmed",
+    ]
+  }
+
+  [suffix]
+  MenuButton menu_button {
+    valign: center;
+    icon-name: "view-more-symbolic";
+    tooltip-text: _("Project Menu");
+
+    accessibility {
+      label: _("Project Menu");
+    }
+
+    styles [
+      "flat",
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+version = 1
+SPDX-PackageName = "Pocketwatch"
+SPDX-PackageDownloadLocation = "https://github.com/p3732/pocketwatch"
+
+# Files that cannot carry a comment header (data, translations, config)
+[[annotations]]
+path = [
+    ".gitignore",
+    "build-aux/ruff.toml",
+    "data/icons/**/*.svg",
+    "data/io.github.p3732.pocketwatch.desktop.in",
+    "data/io.github.p3732.pocketwatch.gschema.xml",
+    "io.github.p3732.pocketwatch.json",
+    "po/*.po",
+    "po/*.pot",
+    "po/LINGUAS",
+    "po/POTFILES.in",
+    "pytest.ini",
+    "Readme.md",
+    "REUSE.toml",
+    "src/resources/pocketwatch.gresources.xml",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 The Pocketwatch Contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# Symbolic icons from the GNOME Icon Development Kit (CC0 per their SVG metadata)
+[[annotations]]
+path = "src/resources/icons/scalable/actions/*-symbolic.svg"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "GNOME Icon Development Kit contributors"
+SPDX-License-Identifier = "CC0-1.0"
+
+# AppStream metadata: CC0, as declared by <metadata_license> in the file
+[[annotations]]
+path = "data/io.github.p3732.pocketwatch.metainfo.xml.in"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 The Pocketwatch Contributors"
+SPDX-License-Identifier = "CC0-1.0"

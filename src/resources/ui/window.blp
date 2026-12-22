@@ -1,0 +1,216 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 The Pocketwatch Contributors
+using Gtk 4.0;
+using Adw 1;
+
+template $PocketwatchWindow: Adw.ApplicationWindow {
+  title: _("Pocketwatch");
+  width-request: 360;
+  height-request: 294;
+  // only one breakpoint applies at a time: the last matching one
+  Adw.Breakpoint {
+    condition ("max-width: 460sp")
+
+    setters {
+      header_bar.title-widget: null;
+      switcher_bar.reveal: true;
+    }
+  }
+
+  Adw.Breakpoint {
+    condition ("max-height: 500sp")
+
+    setters {
+      timer_bar.compact: true;
+    }
+  }
+
+  Adw.Breakpoint {
+    condition ("max-width: 460sp and max-height: 500sp")
+
+    setters {
+      header_bar.title-widget: null;
+      switcher_bar.reveal: true;
+      timer_bar.compact: true;
+    }
+  }
+
+  content: Adw.ToastOverlay toast_overlay {
+    child: Adw.ToolbarView toolbar_view {
+      bottom-bar-style: flat;
+
+      [top]
+      Adw.HeaderBar header_bar {
+        title-widget: Adw.ViewSwitcher {
+          stack: view_stack;
+          policy: wide;
+        };
+
+        [start]
+        Button add_button {
+          icon-name: "list-add-symbolic";
+          tooltip-text: _("Add Project");
+          action-name: "win.add-project";
+
+          accessibility {
+            label: _("Add Project");
+          }
+        }
+
+        [end]
+        MenuButton {
+          primary: true;
+          icon-name: "open-menu-symbolic";
+          tooltip-text: _("Main Menu");
+          menu-model: primary_menu;
+
+          accessibility {
+            label: _("Main Menu");
+          }
+        }
+      }
+
+      // the Daily or Weekly date switcher
+
+      [top]
+      WindowHandle date_bar {
+        visible: false;
+
+        child: Adw.BreakpointBin {
+          width-request: 360;
+          height-request: 40;
+          // single-line labels need the width
+          Adw.Breakpoint {
+            condition ("max-width: 600sp")
+
+            setters {
+              day_view.narrow: true;
+              week_view.narrow: true;
+            }
+          }
+
+          child: Stack date_switchers {
+            hhomogeneous: false;
+          };
+        };
+      }
+
+      content: Adw.ViewStack view_stack {
+        notify::visible-child-name => $on_view_changed();
+
+        Adw.ViewStackPage {
+          name: "track";
+          title: _("Track");
+          icon-name: "pocketwatch-stopwatch-symbolic";
+
+          child: Stack track_stack {
+            transition-type: crossfade;
+
+            StackPage {
+              name: "empty";
+
+              child: Adw.StatusPage {
+                icon-name: "io.github.p3732.pocketwatch-symbolic";
+                title: _("No Projects");
+                description: _("Add a project to start tracking time");
+
+                child: Button {
+                  halign: center;
+                  label: _("_Add Project…");
+                  use-underline: true;
+                  action-name: "win.add-project";
+
+                  styles [
+                    "pill",
+                    "suggested-action",
+                  ]
+                };
+              };
+            }
+
+            StackPage {
+              name: "projects";
+
+              child: ScrolledWindow {
+                hscrollbar-policy: never;
+
+                child: Adw.ClampScrollable {
+                  maximum-size: 600;
+
+                  child: Viewport {
+                    child: ListBox project_list {
+                      margin-top: 12;
+                      margin-bottom: 12;
+                      margin-start: 12;
+                      margin-end: 12;
+                      valign: start;
+                      selection-mode: none;
+
+                      styles [
+                        "boxed-list-separate",
+                      ]
+                    };
+                  };
+                };
+              };
+            }
+          };
+        }
+
+        Adw.ViewStackPage {
+          name: "day";
+          title: _("Daily");
+          icon-name: "pocketwatch-clock-symbolic";
+
+          child: $PocketwatchHistoryView day_view {};
+        }
+
+        Adw.ViewStackPage {
+          name: "week";
+          title: _("Weekly");
+          icon-name: "pocketwatch-calendar-symbolic";
+
+          child: $PocketwatchHistoryView week_view {};
+        }
+      };
+
+      [bottom]
+      Adw.Clamp {
+        maximum-size: 600;
+
+        child: $PocketwatchTimerBar timer_bar {};
+      }
+
+      [bottom]
+      Adw.ViewSwitcherBar switcher_bar {
+        stack: view_stack;
+      }
+    };
+  };
+}
+
+menu primary_menu {
+  section {
+    item {
+      label: _("_Configure Projects");
+      action: "win.configure-projects";
+    }
+  }
+
+  section {
+    item {
+      label: _("_Keyboard Shortcuts");
+      action: "app.shortcuts";
+    }
+
+    item {
+      label: _("_About Pocketwatch");
+      action: "app.about";
+    }
+
+    item {
+      label: _("_Quit");
+      action: "app.quit";
+    }
+  }
+}

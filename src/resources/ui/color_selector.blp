@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 The Pocketwatch Contributors
+using Gtk 4.0;
+using Adw 1;
+
+template $PocketwatchColorSelector: Adw.PreferencesRow {
+  activatable: false;
+  focusable: false;
+  title: _("Color");
+
+  child: Adw.WrapBox box {
+    halign: center;
+    margin-top: 12;
+    margin-bottom: 12;
+    margin-start: 12;
+    margin-end: 12;
+    child-spacing: 8;
+    line-spacing: 8;
+    // all 9 buttons in one line: 9 × 32 + 8 × 8
+    natural-line-length: 352;
+  };
+}

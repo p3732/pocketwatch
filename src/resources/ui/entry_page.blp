@@ -1,0 +1,72 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 The Pocketwatch Contributors
+using Gtk 4.0;
+using Adw 1;
+
+template $PocketwatchEntryPage: Adw.NavigationPage {
+  shown => $on_shown();
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: Adw.PreferencesPage {
+      Adw.PreferencesGroup {
+        Adw.ActionRow date_row {
+          title: _("Date");
+          activatable-widget: date_button;
+
+          [suffix]
+          MenuButton date_button {
+            valign: center;
+            icon-name: "pocketwatch-calendar-symbolic";
+            tooltip-text: _("Choose Date");
+
+            accessibility {
+              label: _("Choose Date");
+            }
+
+            popover: Popover {
+              child: Calendar calendar {
+                day-selected => $on_day_selected();
+              };
+            };
+
+            styles [
+              "flat",
+            ]
+          }
+
+          styles [
+            "property",
+          ]
+        }
+
+        Adw.EntryRow start_field {
+          title: _("Start");
+          changed => $on_changed();
+          entry-activated => $on_save();
+        }
+
+        Adw.EntryRow end_field {
+          title: _("End");
+          changed => $on_changed();
+          entry-activated => $on_save();
+        }
+      }
+
+      Adw.PreferencesGroup {
+        Button save_button {
+          halign: center;
+          use-underline: true;
+          clicked => $on_save();
+
+          styles [
+            "pill",
+            "suggested-action",
+          ]
+        }
+      }
+    };
+  };
+}

@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 The Pocketwatch Contributors
+using Gtk 4.0;
+using Adw 1;
+
+template $PocketwatchProjectSettings: Adw.PreferencesDialog {
+  title: _("Projects");
+  content-width: 420;
+  content-height: 560;
+
+  Adw.PreferencesPage {
+    Adw.PreferencesGroup {
+      // same height with and without projects
+      Stack stack {
+        vhomogeneous: true;
+
+        StackPage {
+          name: "list";
+
+          child: ListBox project_list {
+            valign: start;
+            selection-mode: none;
+
+            styles [
+              "boxed-list",
+            ]
+          };
+        }
+
+        StackPage {
+          name: "empty";
+
+          child: Adw.StatusPage {
+            icon-name: "io.github.p3732.pocketwatch-symbolic";
+            title: _("No Projects");
+            description: _("Add a project to start tracking time");
+
+            child: Button {
+              halign: center;
+              label: _("_Add Project…");
+              use-underline: true;
+              clicked => $on_add_clicked();
+
+              styles [
+                "pill",
+                "suggested-action",
+              ]
+            };
+
+            styles [
+              "compact",
+            ]
+          };
+        }
+      }
+    }
+  }
+}

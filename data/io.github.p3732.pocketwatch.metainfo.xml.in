@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.p3732.pocketwatch</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Pocketwatch</name>
+  <summary>Track time spent on projects</summary>
+  <description>
+    <p>A simple time tracker: pick the projects you work on, then start and stop the clock. Tracking continues in the background when the window is closed.</p>
+  </description>
+  <url type="homepage">https://github.com/p3732/pocketwatch/</url>
+  <developer id="io.github.p3732">
+    <name>The Pocketwatch Developers</name>
+  </developer>
+  <launchable type="desktop-id">io.github.p3732.pocketwatch.desktop</launchable>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="@VERSION@" type="snapshot"/>
+  </releases>
+</component>

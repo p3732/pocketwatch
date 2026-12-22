@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Pocketwatch
+Comment=Track time spent on projects
+Exec=pocketwatch
+Icon=@APP_ID@
+Terminal=false
+Type=Application
+Categories=Utility;GTK;
+Keywords=time;tracking;timer;stopwatch;project;work;
+StartupNotify=true
+DBusActivatable=false

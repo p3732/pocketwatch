@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/io/github/p3732/pocketwatch">
+    <!-- UI files generated from Blueprint -->
+    <file>ui/color_selector.ui</file>
+    <file>ui/entry_page.ui</file>
+    <file>ui/history_view.ui</file>
+    <file>ui/project_dialog.ui</file>
+    <file>ui/project_editor.ui</file>
+    <file>ui/project_page.ui</file>
+    <file>ui/project_row.ui</file>
+    <file>ui/project_settings.ui</file>
+    <file>ui/timer_bar.ui</file>
+    <file>ui/times_dialog.ui</file>
+    <file>ui/window.ui</file>
+    <!-- Adw.Application loads the shortcuts dialog from this exact path -->
+    <file alias="shortcuts-dialog.ui">ui/shortcuts-dialog.ui</file>
+
+    <file>style.css</file>
+  </gresource>
+  <gresource prefix="/io/github/p3732/pocketwatch/icons/scalable/actions">
+    <!-- from the GNOME Icon Development Kit, aliased so themes can't replace them -->
+    <file preprocess="xml-stripblanks" alias="pocketwatch-calendar-symbolic.svg">calendar-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="pocketwatch-clock-symbolic.svg">clock-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="pocketwatch-stopwatch-symbolic.svg">stopwatch-symbolic.svg</file>
+  </gresource>
+</gresources>
