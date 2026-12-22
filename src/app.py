@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: 2026 The Pocketwatch Contributors
 
 import signal
+import sys
 
 import gi
 
@@ -48,7 +49,8 @@ class PocketwatchApplication(Adw.Application):
         self.session = Session()
         self.session.connect("changed", lambda *_: self._on_session_changed())
         self.background = BackgroundStatus()
-        GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGTERM, self._on_sigterm)
+        if sys.platform != "win32":
+            GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGTERM, self._on_sigterm)
         self._on_session_changed()
 
     def do_activate(self):
