@@ -28,6 +28,17 @@ configure_file(
     install_mode: 'r-xr-xr-x',
 )
 
+# Windows bundle entry point
+if host_machine.system() == 'windows'
+    configure_file(
+        input: 'pocketwatch-windows.py.in',
+        output: 'pocketwatch-windows.py',
+        configuration: conf,
+        install: true,
+        install_dir: pkgdatadir,
+    )
+endif
+
 install_data(
     ['__init__.py', 'app.py', 'startup.py'],
     install_dir: moduledir,
