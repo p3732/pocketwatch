@@ -20,6 +20,8 @@ hiddenimports = sorted(
     ".".join(("pocketwatch", *parts)).removesuffix(".__init__") for parts in modules
 )
 hiddenimports += [f"gi.repository.{ns}" for ns in ("Adw", "Gsk", "Graphene", "PangoCairo")]
+# time zone data for zoneinfo
+hiddenimports.append("tzdata")
 
 datas = [
     (str(pkgdatadir / "pocketwatch.gresource"), "share/pocketwatch"),
