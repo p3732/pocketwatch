@@ -129,9 +129,10 @@ class PocketwatchWindow(Adw.ApplicationWindow):
             self.set_visible(False)
             self.get_application().notify_background_tracking()
         else:
-            self._toast = toasts.replace(
-                self.toast_overlay, self._toast, Adw.Toast(title=_("Can’t run in the background"))
-            )
+            self.show_toast(_("Can’t run in the background"))
+
+    def show_toast(self, title: str) -> None:
+        self._toast = toasts.replace(self.toast_overlay, self._toast, Adw.Toast(title=title))
 
     def _on_key_pressed(self, _controller, keyval, _keycode, state) -> bool:
         """Keys no focused widget used, outside dialogs and text fields."""
