@@ -6,6 +6,8 @@
 /repo/
 __pycache__/
 *.backup
+*.csv
 *.pyc
+*.tsv
 *~
 po/*.pot
