@@ -10,6 +10,7 @@ Times are aware datetimes; days are local days.
 """
 
 import uuid
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
 
@@ -186,6 +187,12 @@ class Tracker:
         self.entries.sort(key=lambda e: e.start)
         self._revision += 1
         return entry
+
+    def add_entries(self, entries: Iterable[tuple[str, datetime, datetime]]) -> None:
+        """Add multiple in the form (project id, start, end)"""
+        self.entries += [Entry(*entry) for entry in entries]
+        self.entries.sort(key=lambda e: e.start)
+        self._revision += 1
 
     def replace_entry(self, old: Entry, start: datetime, end: datetime) -> Entry:
         """Raises ValueError unless start < end."""
