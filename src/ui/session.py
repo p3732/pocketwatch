@@ -8,7 +8,7 @@ from pathlib import Path
 
 from gi.repository import GLib, GObject
 
-from ..core import storage
+from ..core import storage, stt
 from ..core.tracker import COLORS, Entry, Project, Tracker, local_now
 
 # checkpoints while running
@@ -78,6 +78,13 @@ class Session(GObject.Object):
     def remove_entry(self, entry: Entry) -> None:
         self.tracker.remove_entry(entry)
         self._changed()
+
+    def import_stt(self, text: str) -> stt.ImportResult:
+        """Raises ValueError if not a Simple Time Tracker backup."""
+        result = stt.import_into(self.tracker, text)
+        if result.projects or result.entries:
+            self._changed()
+        return result
 
     # tracking
 

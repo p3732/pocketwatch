@@ -5,6 +5,7 @@
 /.flatpak-builder/
 /repo/
 __pycache__/
+*.backup
 *.pyc
 *~
 po/*.pot

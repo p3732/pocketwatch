@@ -24,6 +24,7 @@ src/ui/project_row.py
 src/ui/project_settings.py
 src/ui/removal.py
 src/ui/session.py
+src/ui/stt_files.py
 src/ui/timer_bar.py
 src/ui/times_dialog.py
 src/ui/window.py
