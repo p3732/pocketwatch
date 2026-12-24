@@ -96,6 +96,7 @@ template $PocketwatchWindow: Adw.ApplicationWindow {
       }
 
       content: Adw.ViewStack view_stack {
+        enable-transitions: true;
         notify::visible-child-name => $on_view_changed();
 
         Adw.ViewStackPage {
