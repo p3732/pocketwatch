@@ -5,6 +5,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 from pocketwatch.core import stt
+from pocketwatch.core.backup import ImportResult, merge_into
 from pocketwatch.core.tracker import Tracker
 
 T0 = datetime(2026, 12, 21, 9, 0, tzinfo=UTC)
@@ -23,10 +24,14 @@ BACKUP = (
 )
 
 
+def import_into(tracker: Tracker, text: str) -> ImportResult:
+    return merge_into(tracker, stt.read(text))
+
+
 def test_import_adds_projects_and_entries():
     tracker = Tracker()
-    result = stt.import_into(tracker, BACKUP)
-    assert result == stt.ImportResult(projects=2, entries=2)
+    result = import_into(tracker, BACKUP)
+    assert result == ImportResult(projects=2, entries=2)
     day_job, chores = tracker.projects
     assert (day_job.name, day_job.color) == ("Day Job", "teal")
     # unknown color ids get a free color
@@ -46,9 +51,9 @@ def test_import_adds_projects_and_entries():
 def test_import_reuses_projects_and_skips_known_entries():
     tracker = Tracker()
     existing = tracker.add_project("Day Job", "blue")
-    stt.import_into(tracker, BACKUP)
-    result = stt.import_into(tracker, BACKUP)
-    assert result == stt.ImportResult(projects=0, entries=0)
+    import_into(tracker, BACKUP)
+    result = import_into(tracker, BACKUP)
+    assert result == ImportResult(projects=0, entries=0)
     assert [p.name for p in tracker.projects] == ["Day Job", "Chores"]
     assert existing.color == "blue"
     assert len(tracker.entries) == 2
@@ -66,7 +71,7 @@ def test_import_rejects_other_files_unchanged(text):
     tracker = Tracker()
     tracker.add_project("Website", "blue")
     with pytest.raises(ValueError):
-        stt.import_into(tracker, text)
+        import_into(tracker, text)
     assert len(tracker.projects) == 1 and not tracker.entries
 
 
@@ -90,7 +95,7 @@ def test_export_round_trip():
     assert len(lines) == 5
 
     copy = Tracker()
-    assert stt.import_into(copy, text) == stt.ImportResult(projects=2, entries=2)
+    assert import_into(copy, text) == ImportResult(projects=2, entries=2)
     assert [(p.name, p.color) for p in copy.projects] == [
         ("Web site", "orange"),
         ("Emails", "slate"),

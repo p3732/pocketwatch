@@ -3,12 +3,13 @@
 
 """The app's tracker: saved after changes, ticking while it runs."""
 
-from datetime import datetime
+from datetime import datetime, tzinfo
 from pathlib import Path
 
 from gi.repository import GLib, GObject
 
-from ..core import storage, stt
+from ..core import storage
+from ..core.backup import Backup, ImportResult, merge_into
 from ..core.tracker import COLORS, Entry, Project, Tracker, local_now
 
 # checkpoints while running
@@ -79,9 +80,11 @@ class Session(GObject.Object):
         self.tracker.remove_entry(entry)
         self._changed()
 
-    def import_stt(self, text: str) -> stt.ImportResult:
-        """Raises ValueError if not a Simple Time Tracker backup."""
-        result = stt.import_into(self.tracker, text)
+    def import_backup(
+        self, backup: Backup, zone: tzinfo | None = None, month_first: bool = False
+    ) -> ImportResult:
+        """See `merge_into`."""
+        result = merge_into(self.tracker, backup, zone, month_first, unnamed=_("No Project"))
         if result.projects or result.entries:
             self._changed()
         return result

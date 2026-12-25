@@ -35,7 +35,7 @@ def import_file(parent: Gtk.Window, session: Session, notify: Notify) -> None:
             return  # cancelled
         try:
             _ok, contents, _etag = file.load_contents(None)
-            imported = session.import_stt(contents.decode("utf-8"))
+            imported = session.import_backup(stt.read(contents.decode("utf-8")))
         except (GLib.Error, UnicodeDecodeError, ValueError) as error:
             print(f"Pocketwatch: cannot import {file.get_parse_name()}: {error}")
             notify(_("Can’t import: not a Simple Time Tracker backup"))
