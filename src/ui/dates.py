@@ -52,6 +52,13 @@ def twelve_hours() -> bool:
     return any(part in pattern for part in ("%r", "%I", "%l", "%p"))
 
 
+def month_first() -> bool:
+    try:
+        return locale.nl_langinfo(locale.D_FMT).startswith(("%m", "%-m", "%D"))
+    except AttributeError, locale.Error:
+        return False
+
+
 def time_text(time: datetime) -> str:
     pattern = "%-l:%M %p" if twelve_hours() else "%H:%M"
     return GLib.DateTime.new_from_unix_local(time.timestamp()).format(pattern)
