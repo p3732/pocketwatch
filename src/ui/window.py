@@ -12,7 +12,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
 from ..core import timefmt
 from ..core.tracker import day_start, local_now
-from . import dates, stt_files, toasts
+from . import backup_files, dates, toasts
 from .history_view import HistoryView  # noqa: F401  (used in window.blp)
 from .lifetime import connect_weak
 from .project_dialog import ProjectDialog
@@ -61,10 +61,10 @@ class PocketwatchWindow(Adw.ApplicationWindow):
         self._add_action("configure-projects", lambda *_: ProjectSettings(session).present(self))
         self._add_action("close", lambda *_: self.close())
         self._add_action(
-            "import-stt", lambda *_: stt_files.import_file(self, session, self.show_toast)
+            "import-stt", lambda *_: backup_files.import_file(self, session, self.show_toast)
         )
         self._add_action(
-            "export-stt", lambda *_: stt_files.export_file(self, session, self.show_toast)
+            "export-stt", lambda *_: backup_files.export_file(self, session, self.show_toast)
         )
         self._add_action(
             "edit-project",
