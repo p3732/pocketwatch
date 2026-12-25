@@ -5,6 +5,7 @@ src/app.py
 src/resources/ui/color_selector.blp
 src/resources/ui/entry_page.blp
 src/resources/ui/history_view.blp
+src/resources/ui/import_dialog.blp
 src/resources/ui/project_dialog.blp
 src/resources/ui/project_editor.blp
 src/resources/ui/project_page.blp
@@ -19,6 +20,7 @@ src/ui/colors.py
 src/ui/dates.py
 src/ui/entry_page.py
 src/ui/history_view.py
+src/ui/import_dialog.py
 src/ui/project_dialog.py
 src/ui/project_page.py
 src/ui/project_row.py

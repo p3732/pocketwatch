@@ -102,3 +102,8 @@ button.project-color.red { background-color: var(--accent-red); }
 button.project-color.pink { background-color: var(--accent-pink); }
 button.project-color.purple { background-color: var(--accent-purple); }
 button.project-color.slate { background-color: var(--accent-slate); }
+
+/* Prevents resizing while scrolling */
+.time-zone popover listview label {
+  min-width: 18em;
+}

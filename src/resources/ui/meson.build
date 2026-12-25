@@ -7,6 +7,7 @@ ui_blueprint_names = [
     'color_selector',
     'entry_page',
     'history_view',
+    'import_dialog',
     'project_dialog',
     'project_editor',
     'project_page',

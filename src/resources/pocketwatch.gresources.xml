@@ -5,6 +5,7 @@
     <file>ui/color_selector.ui</file>
     <file>ui/entry_page.ui</file>
     <file>ui/history_view.ui</file>
+    <file>ui/import_dialog.ui</file>
     <file>ui/project_dialog.ui</file>
     <file>ui/project_editor.ui</file>
     <file>ui/project_page.ui</file>

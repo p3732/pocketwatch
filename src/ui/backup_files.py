@@ -1,32 +1,33 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 The Pocketwatch Contributors
 
-"""Importing and exporting Simple Time Tracker backup files."""
+"""File dialogs for importing and exporting times."""
 
 from collections.abc import Callable
 
 from gi.repository import Gio, GLib, Gtk
 
-from ..core import stt
+from ..core import formats, stt
 from ..core.tracker import local_now
+from .import_dialog import ImportDialog, run_import
 from .session import Session
 
 Notify = Callable[[str], None]
 
 
-def _filters() -> Gio.ListStore:
-    backups = Gtk.FileFilter(name=_("Simple Time Tracker Backups"))
-    backups.add_pattern("*.backup")
-    everything = Gtk.FileFilter(name=_("All Files"))
-    everything.add_pattern("*")
+def _filters(*named_patterns: tuple[str, list[str]]) -> Gio.ListStore:
     store = Gio.ListStore.new(Gtk.FileFilter)
-    store.append(backups)
-    store.append(everything)
+    for name, patterns in [*named_patterns, (_("All Files"), ["*"])]:
+        file_filter = Gtk.FileFilter(name=name)
+        for pattern in patterns:
+            file_filter.add_pattern(pattern)
+        store.append(file_filter)
     return store
 
 
 def import_file(parent: Gtk.Window, session: Session, notify: Notify) -> None:
-    dialog = Gtk.FileDialog(title=_("Import From Simple Time Tracker"), filters=_filters())
+    supported = (_("Time Tracker Files"), ["*.csv", "*.tsv", "*.backup", "*.xml", "*.db"])
+    dialog = Gtk.FileDialog(title=_("Import"), filters=_filters(supported))
 
     def on_chosen(_dialog, result) -> None:
         try:
@@ -35,19 +36,15 @@ def import_file(parent: Gtk.Window, session: Session, notify: Notify) -> None:
             return  # cancelled
         try:
             _ok, contents, _etag = file.load_contents(None)
-            imported = session.import_backup(stt.read(contents.decode("utf-8")))
-        except (GLib.Error, UnicodeDecodeError, ValueError) as error:
+            backup = formats.read(contents)
+        except (GLib.Error, ValueError) as error:
             print(f"Pocketwatch: cannot import {file.get_parse_name()}: {error}")
-            notify(_("Can’t import: not a Simple Time Tracker backup"))
+            notify(_("Can’t import: unsupported file"))
             return
-        if not imported.projects and not imported.entries:
-            notify(_("Nothing new to import"))
+        if backup.needs_zone or backup.month_first is not None:
+            ImportDialog(session, backup, notify).present(parent)
         else:
-            notify(
-                ngettext(
-                    "Imported {count} entry", "Imported {count} entries", imported.entries
-                ).format(count=imported.entries)
-            )
+            run_import(session, backup, notify)
 
     dialog.open(parent, None, on_chosen)
 
@@ -55,8 +52,9 @@ def import_file(parent: Gtk.Window, session: Session, notify: Notify) -> None:
 def export_file(parent: Gtk.Window, session: Session, notify: Notify) -> None:
     # the app's own naming
     name = local_now().strftime("stt_%Y%m%d_%H%M%S.backup")
+    filters = _filters((_("Simple Time Tracker Backups"), ["*.backup"]))
     dialog = Gtk.FileDialog(
-        title=_("Export to Simple Time Tracker"), initial_name=name, filters=_filters()
+        title=_("Export to Simple Time Tracker"), initial_name=name, filters=filters
     )
 
     def on_chosen(_dialog, result) -> None:

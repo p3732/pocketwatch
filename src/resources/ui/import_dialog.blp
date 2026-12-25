@@ -1,0 +1,61 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 The Pocketwatch Contributors
+using Gtk 4.0;
+using Adw 1;
+
+template $PocketwatchImportDialog: Adw.Dialog {
+  title: _("Import");
+  content-width: 420;
+  default-widget: import_button;
+  focus-widget: import_button;
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: Adw.PreferencesPage {
+      Adw.PreferencesGroup {
+        description: _("The file doesn’t fully specify its dates and times");
+
+        Adw.ComboRow date_row {
+          title: _("Date Format");
+          use-subtitle: true;
+
+          model: StringList {
+            strings [
+              _("Day/Month/Year"),
+              _("Month/Day/Year"),
+            ]
+          };
+        }
+
+        Adw.ComboRow zone_row {
+          title: _("Time Zone");
+          use-subtitle: true;
+          enable-search: true;
+          search-match-mode: substring;
+          expression: expr item as <StringObject>.string;
+
+          styles [
+            "time-zone",
+          ]
+        }
+      }
+    };
+
+    [bottom]
+    Button import_button {
+      halign: center;
+      margin-top: 6;
+      margin-bottom: 24;
+      label: _("_Import");
+      use-underline: true;
+      clicked => $on_import_clicked();
+
+      styles [
+        "pill",
+        "suggested-action",
+      ]
+    }
+  };
+}
