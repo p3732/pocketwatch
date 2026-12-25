@@ -64,7 +64,10 @@ class PocketwatchWindow(Adw.ApplicationWindow):
             "import", lambda *_: backup_files.import_file(self, session, self.show_toast)
         )
         self._add_action(
-            "export-stt", lambda *_: backup_files.export_file(self, session, self.show_toast)
+            "export-csv", lambda *_: backup_files.export_csv(self, session, self.show_toast)
+        )
+        self._add_action(
+            "export-stt", lambda *_: backup_files.export_stt(self, session, self.show_toast)
         )
         self._add_action(
             "edit-project",

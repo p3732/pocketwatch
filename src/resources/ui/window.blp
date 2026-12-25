@@ -204,9 +204,18 @@ menu primary_menu {
       action: "win.import";
     }
 
-    item {
-      label: _("_Export to Simple Time Tracker…");
-      action: "win.export-stt";
+    submenu {
+      label: _("_Export");
+
+      item {
+        label: _("_CSV");
+        action: "win.export-csv";
+      }
+
+      item {
+        label: _("_Simple Time Tracker");
+        action: "win.export-stt";
+      }
     }
   }
 

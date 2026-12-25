@@ -7,7 +7,7 @@ from collections.abc import Callable
 
 from gi.repository import Gio, GLib, Gtk
 
-from ..core import formats, stt
+from ..core import csv_files, formats, stt
 from ..core.tracker import local_now
 from .import_dialog import ImportDialog, run_import
 from .session import Session
@@ -49,22 +49,37 @@ def import_file(parent: Gtk.Window, session: Session, notify: Notify) -> None:
     dialog.open(parent, None, on_chosen)
 
 
-def export_file(parent: Gtk.Window, session: Session, notify: Notify) -> None:
+def export_csv(parent: Gtk.Window, session: Session, notify: Notify) -> None:
+    name = local_now().strftime("pocketwatch_%Y-%m-%d.csv")
+    filters = _filters((_("CSV Files"), ["*.csv"]))
+    _export(parent, name, filters, lambda: csv_files.export(session.tracker), notify)
+
+
+def export_stt(parent: Gtk.Window, session: Session, notify: Notify) -> None:
     # the app's own naming
     name = local_now().strftime("stt_%Y%m%d_%H%M%S.backup")
     filters = _filters((_("Simple Time Tracker Backups"), ["*.backup"]))
-    dialog = Gtk.FileDialog(
-        title=_("Export to Simple Time Tracker"), initial_name=name, filters=filters
-    )
+    _export(parent, name, filters, lambda: stt.export(session.tracker), notify)
+
+
+def _export(
+    parent: Gtk.Window,
+    name: str,
+    filters: Gio.ListStore,
+    contents: Callable[[], str],
+    notify: Notify,
+) -> None:
+    dialog = Gtk.FileDialog(title=_("Export"), initial_name=name, filters=filters)
 
     def on_chosen(_dialog, result) -> None:
         try:
             file = dialog.save_finish(result)
         except GLib.Error:
             return  # cancelled
-        contents = stt.export(session.tracker).encode("utf-8")
         try:
-            file.replace_contents(contents, None, False, Gio.FileCreateFlags.NONE, None)
+            file.replace_contents(
+                contents().encode("utf-8"), None, False, Gio.FileCreateFlags.NONE, None
+            )
         except GLib.Error as error:
             print(f"Pocketwatch: cannot export to {file.get_parse_name()}: {error}")
             notify(_("Can’t export"))
